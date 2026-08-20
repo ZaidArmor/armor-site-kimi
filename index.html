@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ARMOR — Security Beyond the Perimeter</title>
+  <meta name="description" content="ARMOR is an adaptive protection system. Security beyond the perimeter." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500&family=JetBrains+Mono:wght@300;400&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/main.css" />
+
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+      "gsap": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/+esm",
+      "gsap/ScrollTrigger": "https://cdn.jsdelivr.net/npm/gsap@3.12.5/ScrollTrigger/+esm"
+    }
+  }
+  </script>
+</head>
+<body>
+
+  <!-- ============ LOADER ============ -->
+  <div id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-wordmark">ARMOR</div>
+      <div class="loader-track"><div class="loader-bar" id="loader-bar"></div></div>
+      <div class="loader-meta">
+        <span class="loader-sys">INITIALIZING PROTECTION SYSTEM</span>
+        <span class="loader-pct" id="loader-pct">00</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ============ WEBGL CANVAS ============ -->
+  <canvas id="webgl" aria-hidden="true"></canvas>
+
+  <!-- Transition scanlines (driven by scroll velocity) -->
+  <div class="scanlines" aria-hidden="true"></div>
+
+  <!-- ============ NAV ============ -->
+  <nav id="nav" aria-label="Primary">
+    <a class="nav-logo" href="#hero" data-scroll-to="#hero">ARMOR</a>
+    <div class="nav-links">
+      <a href="#capabilities" data-scroll-to="#capabilities" class="nav-link"><span>Product</span></a>
+      <a href="#technology" data-scroll-to="#technology" class="nav-link"><span>Technology</span></a>
+      <a href="#why" data-scroll-to="#why" class="nav-link"><span>About</span></a>
+      <a href="#cta" data-scroll-to="#cta" class="nav-link"><span>Contact</span></a>
+    </div>
+    <a href="#cta" data-scroll-to="#cta" class="btn btn-primary btn-magnetic nav-cta">
+      <span class="btn-fill" aria-hidden="true"></span>
+      <span class="btn-label">Request Access</span>
+    </a>
+  </nav>
+
+  <!-- ============ CONTENT ============ -->
+  <main id="content">
+
+    <!-- 1. HERO -->
+    <section class="section section-hero" id="hero">
+      <div class="hero-content">
+        <p class="kicker reveal-line"><span class="line-mask"><span class="line-inner">ARMOR&nbsp;&nbsp;/&nbsp;&nbsp;ADAPTIVE PROTECTION SYSTEM</span></span></p>
+        <h1 class="hero-title">
+          <span class="line-mask"><span class="line-inner">SECURITY</span></span>
+          <span class="line-mask"><span class="line-inner">BEYOND</span></span>
+          <span class="line-mask"><span class="line-inner">THE&nbsp;PERIMETER</span></span>
+        </h1>
+        <p class="hero-sub reveal-line"><span class="line-mask"><span class="line-inner">An adaptive protection system that thinks, responds and evolves — before threats reach you.</span></span></p>
+        <div class="hero-actions">
+          <a href="#cta" data-scroll-to="#cta" class="btn btn-primary btn-magnetic">
+            <span class="btn-fill" aria-hidden="true"></span>
+            <span class="btn-label">Request Access</span>
+          </a>
+          <a href="#why" data-scroll-to="#why" class="btn btn-ghost btn-magnetic">
+            <span class="btn-label">Explore the system</span>
+          </a>
+        </div>
+      </div>
+      <div class="scroll-hint" aria-hidden="true">
+        <span class="scroll-hint-label">SCROLL</span>
+        <span class="scroll-hint-line"><span class="scroll-hint-dot"></span></span>
+      </div>
+    </section>
+
+    <!-- 2. WHY ARMOR -->
+    <section class="section section-why" id="why">
+      <div class="manifesto">
+        <p class="kicker reveal-line"><span class="line-mask"><span class="line-inner">01 / WHY ARMOR</span></span></p>
+        <h2 class="statement">
+          <span class="line-mask"><span class="line-inner">The perimeter is gone.</span></span>
+          <span class="line-mask"><span class="line-inner">The threat is not.</span></span>
+        </h2>
+        <h2 class="statement statement-dim">
+          <span class="line-mask"><span class="line-inner">Walls fail. Static rules fail.</span></span>
+          <span class="line-mask"><span class="line-inner">Only adaptation holds.</span></span>
+        </h2>
+        <h2 class="statement">
+          <span class="line-mask"><span class="line-inner">ARMOR is not a wall.</span></span>
+          <span class="line-mask"><span class="line-inner">It is an immune system.</span></span>
+        </h2>
+      </div>
+    </section>
+
+    <!-- 3. CORE CAPABILITIES -->
+    <section class="section section-capabilities" id="capabilities">
+      <p class="kicker reveal-line"><span class="line-mask"><span class="line-inner">02 / CORE CAPABILITIES</span></span></p>
+      <div class="capability cap-a">
+        <span class="cap-index">C—01</span>
+        <h3 class="cap-title">Adaptive Threat Detection</h3>
+        <p class="cap-body">Behavioral models learn your environment and flag deviation in real time — not signatures from last year's war.</p>
+      </div>
+      <div class="capability cap-b">
+        <span class="cap-index">C—02</span>
+        <h3 class="cap-title">Autonomous Response</h3>
+        <p class="cap-body">Containment executes in milliseconds. No ticket queue. No human bottleneck between detection and action.</p>
+      </div>
+      <div class="capability cap-c">
+        <span class="cap-index">C—03</span>
+        <h3 class="cap-title">Zero-Trust Fabric</h3>
+        <p class="cap-body">Every request verified. Every identity proven. Nothing inside the network is trusted by default — ever.</p>
+      </div>
+      <div class="capability cap-d">
+        <span class="cap-index">C—04</span>
+        <h3 class="cap-title">Continuous Intelligence</h3>
+        <p class="cap-body">A living model of your attack surface, updated every second, shared across every layer of the system.</p>
+      </div>
+    </section>
+
+    <!-- 4. TECHNOLOGY / ARCHITECTURE -->
+    <section class="section section-technology" id="technology">
+      <p class="kicker reveal-line"><span class="line-mask"><span class="line-inner">03 / SYSTEM ARCHITECTURE</span></span></p>
+      <h2 class="tech-title">
+        <span class="line-mask"><span class="line-inner">LAYERED BY DESIGN.</span></span>
+        <span class="line-mask"><span class="line-inner">OPEN BY NECESSITY.</span></span>
+      </h2>
+      <div class="tech-annotations">
+        <div class="annotation ann-a"><span class="ann-dot"></span><span class="ann-label">OUTER SHELL — PERIMETER SENSING</span></div>
+        <div class="annotation ann-b"><span class="ann-dot"></span><span class="ann-label">MID LATTICE — BEHAVIORAL ANALYSIS</span></div>
+        <div class="annotation ann-c"><span class="ann-dot"></span><span class="ann-label">CORE — AUTONOMOUS DECISION ENGINE</span></div>
+        <div class="annotation ann-d"><span class="ann-dot"></span><span class="ann-label">ORBITAL RING — GLOBAL TELEMETRY MESH</span></div>
+      </div>
+      <p class="tech-sub reveal-line"><span class="line-mask"><span class="line-inner">Four concentric layers. One decision loop. Sub-50ms from signal to response.</span></span></p>
+    </section>
+
+    <!-- 5. INTERACTIVE SHOWCASE -->
+    <section class="section section-showcase" id="showcase">
+      <p class="kicker reveal-line"><span class="line-mask"><span class="line-inner">04 / IN THE FIELD</span></span></p>
+      <div class="showcase-list">
+        <div class="showcase-item" data-distort="0">
+          <span class="showcase-index">S—01</span>
+          <h3 class="showcase-title">Live Attack Surface Mapping</h3>
+          <p class="showcase-body">Every asset, every exposure, rendered as a living topology the moment it changes.</p>
+        </div>
+        <div class="showcase-item" data-distort="1">
+          <span class="showcase-index">S—02</span>
+          <h3 class="showcase-title">Preemptive Containment</h3>
+          <p class="showcase-body">Threats isolated before execution — the system acts on intent, not aftermath.</p>
+        </div>
+        <div class="showcase-item" data-distort="2">
+          <span class="showcase-index">S—03</span>
+          <h3 class="showcase-title">Forensic Time Travel</h3>
+          <p class="showcase-body">Replay any second of system state. Understand exactly how, when and why.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. METRICS / PROOF -->
+    <section class="section section-metrics" id="metrics">
+      <p class="kicker reveal-line"><span class="line-mask"><span class="line-inner">05 / PROOF</span></span></p>
+      <div class="metrics-grid">
+        <div class="metric">
+          <div class="metric-value"><span class="count" data-count="99.99" data-decimals="2">0.00</span><span class="metric-suffix">%</span></div>
+          <div class="metric-label">Threat interception</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value"><span class="metric-prefix">&lt;</span><span class="count" data-count="50" data-decimals="0">0</span><span class="metric-suffix">ms</span></div>
+          <div class="metric-label">Autonomous response</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value"><span class="count" data-count="24" data-decimals="0">0</span><span class="metric-suffix">/7</span></div>
+          <div class="metric-label">Continuous vigilance</div>
+        </div>
+        <div class="metric">
+          <div class="metric-value">0</div>
+          <div class="metric-label">Trust assumed</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. FINAL CTA -->
+    <section class="section section-cta" id="cta">
+      <div class="cta-content">
+        <p class="kicker reveal-line"><span class="line-mask"><span class="line-inner">06 / DEPLOY ARMOR</span></span></p>
+        <h2 class="cta-title">
+          <span class="line-mask"><span class="line-inner">ARMOR</span></span>
+          <span class="line-mask"><span class="line-inner cta-sub-line">Nothing gets through.</span></span>
+        </h2>
+        <a href="mailto:access@armor.sa" class="btn btn-primary btn-lg btn-magnetic">
+          <span class="btn-fill" aria-hidden="true"></span>
+          <span class="btn-label">Request Access</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- 8. FOOTER -->
+    <footer class="section-footer" id="footer">
+      <div class="footer-row">
+        <span class="footer-logo">ARMOR</span>
+        <span class="footer-domain">www.armor.sa</span>
+      </div>
+      <div class="footer-row footer-links">
+        <a href="#capabilities" data-scroll-to="#capabilities">Product</a>
+        <a href="#technology" data-scroll-to="#technology">Technology</a>
+        <a href="#cta" data-scroll-to="#cta">Contact</a>
+        <span class="footer-copy">© 2026 Armor</span>
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ============ NO-WEBGL FALLBACK SCENE ============ -->
+  <div id="fallback-scene" aria-hidden="true">
+    <svg viewBox="0 0 600 600" class="fallback-core" role="img" aria-label="Armor Core">
+      <defs>
+        <radialGradient id="fg-core" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stop-color="#e8f4fa" stop-opacity="0.95"/>
+          <stop offset="35%" stop-color="#7fb4c9" stop-opacity="0.5"/>
+          <stop offset="100%" stop-color="#050607" stop-opacity="0"/>
+        </radialGradient>
+        <linearGradient id="fg-ring" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="#c8ccd2" stop-opacity="0.7"/>
+          <stop offset="100%" stop-color="#7fb4c9" stop-opacity="0.2"/>
+        </linearGradient>
+      </defs>
+      <circle cx="300" cy="300" r="150" fill="url(#fg-core)"/>
+      <circle cx="300" cy="300" r="185" fill="none" stroke="url(#fg-ring)" stroke-width="1"/>
+      <ellipse cx="300" cy="300" rx="255" ry="90" fill="none" stroke="#c8ccd2" stroke-opacity="0.35" stroke-width="0.8" transform="rotate(-18 300 300)"/>
+      <ellipse cx="300" cy="300" rx="285" ry="110" fill="none" stroke="#7fb4c9" stroke-opacity="0.25" stroke-width="0.6" transform="rotate(24 300 300)"/>
+      <circle cx="300" cy="300" r="60" fill="#f4f5f6" fill-opacity="0.9"/>
+    </svg>
+  </div>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>
